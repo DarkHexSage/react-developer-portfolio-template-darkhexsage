@@ -71,6 +71,16 @@ function ProfileTab({ data, updateSite, addImage, preview }) {
               />
               <p className="mt-1.5 text-xs text-mist">Shown at the top of the About page.</p>
             </div>
+            <label className="flex items-center gap-2.5 text-sm md:col-span-2">
+              <input
+                type="checkbox"
+                className="h-4 w-4 accent-tide"
+                checked={personal.showCurrentRole !== false}
+                onChange={(e) => setPart("personal", "showCurrentRole")(e.target.checked)}
+              />
+              Show my current role on the home page
+              <span className="text-mist">(the "Currently" badge next to your photo, taken from the top role under Experience)</span>
+            </label>
           </div>
         </section>
 

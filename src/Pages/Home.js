@@ -8,7 +8,7 @@ import { personalDetails, workDetails, certifications, projectDetails } from "..
 
 function Home() {
   const { name, role, location, tagline, img } = personalDetails;
-  const current = workDetails[0];
+  const current = personalDetails.showCurrentRole === false ? null : workDetails[0];
   const scope = useRef(null);
 
   // One orchestrated entrance for the hero; nothing else on the page animates on its own.
