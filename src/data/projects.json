@@ -1,5 +1,18 @@
 [
   {
+    "id": "momentum-a201p",
+    "title": "Momentum",
+    "image": "/projects/project-q38n3.webp",
+    "description": "A motivating habits, goals & savings tracker",
+    "techstack": [
+      "Supabase",
+      "Next.js",
+      "Vercel"
+    ],
+    "previewLink": "https://momentum-kappa-six.vercel.app/",
+    "githubLink": ""
+  },
+  {
     "id": "path-academy-urhvf",
     "title": "Path Academy",
     "image": "/projects/project-oos0q.webp",
