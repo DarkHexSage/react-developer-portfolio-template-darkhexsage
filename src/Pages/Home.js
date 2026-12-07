@@ -13,7 +13,7 @@ function Home() {
 
   // One orchestrated entrance for the hero; nothing else on the page animates on its own.
   useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof gsap.context !== "function") return;
     const ctx = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: "power3.out" } })

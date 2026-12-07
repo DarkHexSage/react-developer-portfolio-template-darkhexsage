@@ -16,7 +16,9 @@ function Header() {
   const { linkdein, github, twitter } = socialMediaUrl;
   const location = useLocation();
 
-  useEffect(() => setIsOpen(false), [location.pathname]);
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
 
   const navClass = ({ isActive }) =>
     `rounded-full px-3.5 py-1.5 text-sm transition-colors ${

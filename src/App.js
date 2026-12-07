@@ -8,11 +8,32 @@ import Contact from "./Pages/Contact";
 import Projects from "./Pages/Projects";
 import Technologies from "./Pages/Technologies";
 import Studio from "./Pages/Studio";
+import ErrorBoundary from "./Components/ErrorBoundary";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
+}
+
+function Pages() {
+  const { pathname } = useLocation();
+  return (
+    <ErrorBoundary key={pathname}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/technologies" element={<Technologies />} />
+        {/* Not linked in the nav. Open /studio to add or edit projects. */}
+        <Route path="/studio" element={<Studio />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </ErrorBoundary>
+  );
 }
 
 function App() {
@@ -24,16 +45,7 @@ function App() {
       </div>
       <ScrollToTop />
       <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/technologies" element={<Technologies />} />
-        {/* Not linked in the nav. Open /studio to add or edit projects. */}
-        <Route path="/studio" element={<Studio />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
+      <Pages />
       <Footer />
     </Router>
   );
