@@ -160,7 +160,7 @@ export const projectDetails = [
     image: projectImage2,
     description: `Comprehensive API testing tool for automated endpoint validation, security scanning, and performance analysis. Streamlined testing workflow for REST APIs and webhooks.`,
     techstack: "Shell, Bash, Python, API Testing, Automation",
-    previewLink: "https://adragportfolio.info.gf/security-api",
+    previewLink: "https://apitester.ittqc.com/",
     githubLink: "https://github.com/DarkHexSage/api_tester_platform",
   },
   {
@@ -168,7 +168,7 @@ export const projectDetails = [
     image: projectImage4,
     description: `Web application vulnerability scanner performing OWASP Top 10 assessments. SQL injection, XSS testing, CSRF validation, and security header analysis.`,
     techstack: "JavaScript, Python, Security Scanning, OWASP",
-    previewLink: "https://adragportfolio.info.gf/security-scanner",
+    previewLink: "https://websecscanner.ittqc.com/",
     githubLink: "https://github.com/DarkHexSage/website_security_scanner",
   },
   {
@@ -176,7 +176,7 @@ export const projectDetails = [
     image: projectImage5,
     description: `Automated Docker container vulnerability scanner. Image analysis, Trivy integration, and security best practices validation for containerized applications.`,
     techstack: "CSS, Docker, Container Security, Trivy, Python",
-    previewLink: "https://adragportfolio.info.gf/container-scanner",
+    previewLink: "https://containersecscanner.ittqc.com/",
     githubLink: "https://github.com/DarkHexSage/container-scanner",
   },
   {
@@ -184,7 +184,7 @@ export const projectDetails = [
     image: projectImage6,
     description: `NIST 800-63B password strength validator. Real-time entropy analysis, pattern checking, and security recommendations for compliance-focused applications.`,
     techstack: "React, Python FastAPI, REST API, Security",
-    previewLink: "https://adragportfolio.info.gf/password-checker",
+    previewLink: "https://passwdsecchecker.ittqc.com/",
     githubLink: "https://github.com/DarkHexSage/password-checker",
   },
   {
@@ -192,7 +192,7 @@ export const projectDetails = [
     image: projectImage3,
     description: `Live crypto price dashboard with real-time BTC, ETH, SOL tracking. Portfolio analysis and market alerts with responsive HTML frontend.`,
     techstack: "HTML, JavaScript, Real-time Data, REST APIs",
-    previewLink: "https://adragportfolio.info.gf/crypt-monitor",
+    previewLink: "https://cryptomonitor.ittqc.com/",
     githubLink: "https://github.com/DarkHexSage/crypto-dashboard-react",
   },
   {
@@ -200,7 +200,7 @@ export const projectDetails = [
     image: projectImage1,
     description: `Full-stack React + FastAPI application with 80MB SQLite database. Real-time search, autocomplete, game filtering, responsive design deployed via Docker and Caddy reverse proxy.`,
     techstack: "Python, React, SQLite, Docker, Kubernetes, Caddy",
-    previewLink: "https://adragportfolio.info.gf/tcg",
+    previewLink: "https://apitcg.ittqc.com/tcg/",
     githubLink: "https://github.com/DarkHexSage/API-TCG",
   },
 ];
