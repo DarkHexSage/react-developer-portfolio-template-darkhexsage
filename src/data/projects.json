@@ -1,5 +1,22 @@
 [
   {
+    "id": "path-academy-urhvf",
+    "title": "Path Academy",
+    "image": "/projects/project-oos0q.webp",
+    "description": "A free learning academy that organizes courses from their original creators (Cisco Networking Academy, Linux Foundation, IBM SkillsBuild, AWS, …) and lets learners track their progress task by task until they earn each badge.",
+    "techstack": [
+      "Typescript",
+      "PostgreSQL",
+      "Vercel",
+      "Supabase",
+      "Next.js",
+      "CSS",
+      "Tailwind"
+    ],
+    "previewLink": "https://cert-path-tracker.vercel.app/",
+    "githubLink": "https://github.com/DarkHexSage/cert-path-tracker"
+  },
+  {
     "id": "centinela-c83e2",
     "title": "Centinela",
     "image": "/projects/project-n1zvx.webp",
