@@ -4,14 +4,9 @@
     "role": "Purple Team Security Engineer",
     "location": "Costa Rica",
     "tagline": "Love to code secure, scalable applications & infrastructure.",
-<<<<<<< HEAD
     "img": "/images/profile.png",
     "about": "Purple Team Security Engineer with 14+ certifications. Specialized in Kubernetes security, DevOps, and full-stack development. Expert in containerization (Docker, Kubernetes), CI/CD pipeline security, penetration testing, and infrastructure hardening. Proficient in Python, React, Bash, and tools like Jenkins, ArgoCD, and Prometheus. Committed to building secure, production-grade systems.",
     "showCurrentRole": false
-=======
-    "img": "/images/profile-h29e4.webp",
-    "about": "Purple Team Security Engineer with 14+ certifications. Specialized in Kubernetes security, DevOps, and full-stack development. Expert in containerization (Docker, Kubernetes), CI/CD pipeline security, penetration testing, and infrastructure hardening. Proficient in Python, React, Bash, and tools like Jenkins, ArgoCD, and Prometheus. Committed to building secure, production-grade systems."
->>>>>>> 3e240633a4ecdfb2926228c9c4e6252f79834080
   },
   "contact": {
     "email": "adrilar2298@gmail.com"

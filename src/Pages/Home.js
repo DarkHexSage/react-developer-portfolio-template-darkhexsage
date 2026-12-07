@@ -56,6 +56,9 @@ function Home() {
           </div>
           {current && (
             <div data-hero="badge" className="glass absolute -bottom-2 left-0 rounded-2xl px-4 py-3 sm:-left-6">
+              <p className="text-xs text-mist">Currently</p>
+              <p className="text-sm font-semibold">
+                {current.Position} at {current.Company}
               </p>
             </div>
           )}
