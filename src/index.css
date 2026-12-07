@@ -1,27 +1,155 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.max-width {
-  @apply lg:mx-auto lg:px-24 xl:px-48 px-5;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: rgba(155, 123, 255, 0.4);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #4cc9f0;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
-.bg-gradient {
-  @apply bg-gradient-to-r from-sky-500 via-purple-500 to-pink-600;
+
+@layer components {
+  .max-width {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  /* Frosted glass surfaces. Two strengths so hierarchy isn't one flat card kit. */
+  .glass {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -30px rgba(5, 2, 20, 0.9);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .glass-soft {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .heading {
+    @apply font-display font-medium tracking-tight text-ink;
+  }
+  .page-title {
+    @apply heading text-4xl md:text-6xl leading-[1.05];
+  }
+  .lede {
+    @apply text-mist text-lg leading-relaxed max-w-prose;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn text-abyss;
+    background: linear-gradient(100deg, #ff8fa3, #c4b0ff 50%, #8fdcf5);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    @apply btn glass-soft text-ink hover:bg-white/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-mist;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-ink placeholder:text-mist/60 outline-none transition focus:border-tide/60 focus:bg-white/10;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink/90;
+  }
 }
-.text-gradient {
-  @apply bg-clip-text bg-gradient text-transparent;
+
+/* Ambient light: red team from one side, blue team from the other, violet where they meet. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #120e24;
 }
-.section {
-  @apply pt-28 xl:pt-28 2xl:pt-44;
+.aurora::before,
+.aurora::after,
+.aurora span {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
 }
-.text-content {
-  @apply dark:text-light-content text-dark-content;
+.aurora::before {
+  width: 55vw;
+  height: 55vw;
+  left: -18vw;
+  top: -20vw;
+  background: radial-gradient(circle, #ff5c7a 0%, transparent 65%);
+  animation: drift-a 26s ease-in-out infinite alternate;
 }
-body {
-  overflow-x: hidden;
+.aurora::after {
+  width: 60vw;
+  height: 60vw;
+  right: -22vw;
+  top: 10vh;
+  background: radial-gradient(circle, #4cc9f0 0%, transparent 65%);
+  animation: drift-b 30s ease-in-out infinite alternate;
 }
-/* Hide scrollbar for Chrome, Safari and Opera */
-body::-webkit-scrollbar {
-  display: none;
+.aurora span {
+  width: 50vw;
+  height: 40vw;
+  left: 25vw;
+  bottom: -25vw;
+  background: radial-gradient(circle, #9b7bff 0%, transparent 70%);
+  opacity: 0.45;
+}
+.aurora i {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+@keyframes drift-a {
+  to {
+    transform: translate(8vw, 6vh);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-6vw, 8vh);
+  }
+}
+
+.name-light {
+  background: linear-gradient(100deg, #ff8fa3 0%, #e6dcff 45%, #8fdcf5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,19 +1,23 @@
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  content: ["./src/**/*.{js,jsx,ts,tsx}", "./public/index.html"],
   theme: {
     extend: {
       fontFamily: {
-        primary: "Poppins, sans-serif",
+        display: ['"Fraunces Variable"', "Georgia", "serif"],
+        sans: ['"Manrope Variable"', "system-ui", "sans-serif"],
       },
       colors: {
-        "light-content": "#A7A7A7",
-        "dark-heading": "#1f2428",
-        "dark-content": "#666666",
-        "light-heading": "#CCCCCC",
-        "dark-mode": "#191919",
-        "dark-card": "#363636",
-        "green-text": "#018C0F",
-        "greenbg": "#D7FFE0",
+        // Purple team palette: red light + blue light meeting in violet
+        abyss: "#120E24",
+        dusk: "#1C1636",
+        ink: "#EDEAF7",
+        mist: "#A9A3C2",
+        rose: "#FF5C7A",
+        tide: "#4CC9F0",
+        iris: "#9B7BFF",
+      },
+      maxWidth: {
+        prose: "68ch",
       },
     },
   },

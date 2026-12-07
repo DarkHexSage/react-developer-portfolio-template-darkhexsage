@@ -13,7 +13,7 @@ Build / run / test
 
 Important patterns & conventions (do this project-specific way)
 - Single-source content: prefer editing `src/Details.js` for text, images and project metadata rather than editing components.
-  - Example: to add a new project, import the image at top of `src/Details.js` and add an object to `projectDetails`. `src/Pages/Projects.js` maps `projectDetails` into `Project` components.
+  - Content is NOT in Details.js anymore: projects live in `src/data/projects.json`; profile, contact, social, work and certifications in `src/data/site.json`. Images are under `public/` (`/projects/`, `/certs/`, `/images/`). The `/studio` page (`src/Pages/Studio/`) edits and publishes both files via the GitHub API. Details.js re-exports them and still holds the tech stack.
 - Props contract: `src/Components/Project.js` expects `{ title, image, description, techstack, previewLink, githubLink }` — keep these keys when adding projects.
 - Routing: `src/App.js` uses `react-router-dom` v6 style (`<Routes>` + `<Route path="/" element={<Home/>} />`). Use `element={...}` not `component`.
 - Styling: Tailwind utility classes (including `dark:` variants) are used throughout. Avoid adding global CSS unless necessary — prefer Tailwind utilities.

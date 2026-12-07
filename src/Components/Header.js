@@ -1,117 +1,108 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import { logos, socialMediaUrl } from "../Details";
+import { GithubIcon, LinkedinIcon, GlobeIcon, MenuIcon, CloseIcon } from "./Icons";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/technologies", label: "Skills" },
+  { to: "/projects", label: "Projects" },
+  { to: "/contact", label: "Contact" },
+];
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const { linkdein, github, twitter } = socialMediaUrl;
-  const toggleClass = () => {
-    setIsOpen(!isOpen);
-  };
+  const location = useLocation();
+
+  useEffect(() => setIsOpen(false), [location.pathname]);
+
+  const navClass = ({ isActive }) =>
+    `rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+      isActive ? "bg-white/10 text-ink" : "text-mist hover:text-ink"
+    }`;
+
+  const socials = [
+    { href: github, label: "GitHub", Icon: GithubIcon },
+    { href: linkdein, label: "LinkedIn", Icon: LinkedinIcon },
+    { href: twitter, label: "Website", Icon: GlobeIcon },
+  ];
 
   return (
-    <header className="container mx-auto md:flex justify-between py-2 max-width">
-      <div className="flex justify-between items-center py-2 md:py-10">
-        <NavLink to="/">
-          <img className="w-14" src={logos.logogradient} alt="logo" />
-        </NavLink>
-        <div onClick={toggleClass} className="cursor-pointer">
-          <svg
-            className="stroke-dark-heading dark:stroke-white md:hidden"
-            width="25"
-            height="20"
-            viewBox="0 0 16 13"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+    <header className="sticky top-0 z-40 pt-4">
+      <div className="max-width">
+        <div className="glass flex items-center justify-between rounded-full py-2 pl-3 pr-2">
+          <NavLink to="/" className="flex items-center gap-2.5" aria-label="Home">
+            <img className="h-8 w-8" src={logos.logogradient} alt="" />
+            <span className="hidden font-display text-lg sm:inline">Adriano Aguilar</span>
+          </NavLink>
+
+          <nav className="hidden md:block" aria-label="Main">
+            <ul className="flex items-center gap-1">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <NavLink to={l.to} end className={navClass}>
+                    {l.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="hidden items-center gap-1 md:flex">
+            {socials.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={label}
+                className="rounded-full p-2 text-mist transition-colors hover:bg-white/10 hover:text-ink"
+              >
+                <Icon />
+              </a>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen((o) => !o)}
+            className="rounded-full p-2 text-ink md:hidden"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
           >
-            <path
-              d="M1.4375 1.3125H14.5625M1.4375 11.3125H14.5625H1.4375ZM1.4375 6.3125H14.5625H1.4375Z"
-              strokeWidth="1.875"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+            {isOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
+
+        {isOpen && (
+          <nav className="glass mt-2 rounded-3xl p-3 md:hidden" aria-label="Mobile">
+            <ul className="flex flex-col">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <NavLink
+                    to={l.to}
+                    end
+                    className={({ isActive }) =>
+                      `block rounded-2xl px-4 py-3 ${isActive ? "bg-white/10 text-ink" : "text-mist"}`
+                    }
+                  >
+                    {l.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-2 flex gap-2 border-t border-white/10 px-2 pt-3">
+              {socials.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer noopener" aria-label={label} className="rounded-full p-2 text-mist">
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </div>
-      <nav className={` ${!isOpen ? "hidden" : null} text-center md:flex justify-between`}>
-        <ul className="dark:text-light-content font-medium md:flex items-center md:space-x-5 md:mr-10">
-          <li className="pb-1 md:pb-0">
-            <NavLink to="/" onClick={toggleClass}>
-              Home
-            </NavLink>
-          </li>
-          <li className="pb-1 md:pb-0">
-            <NavLink to="/about" onClick={toggleClass}>
-              About
-            </NavLink>
-          </li>
-          <li className="pb-1 md:pb-0">
-            <NavLink to="/technologies" onClick={toggleClass}>
-              Technologies
-            </NavLink>
-          </li>
-          <li className="pb-1 md:pb-0">
-            <NavLink to="/projects" onClick={toggleClass}>
-              Projects
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="/contact" onClick={toggleClass}>
-              Contact
-            </NavLink>
-          </li>
-        </ul>
-        <ul className="flex justify-evenly items-center my-5 md:my-0 md:space-x-5 md:mr-5">
-          <li>
-            <a href={twitter} target="_blank" rel="noreferrer noopener">
-              <svg
-                className="dark:fill-light-heading fill-dark-heading"
-                width="32"
-                height="32"
-                viewBox="0 0 571.487 571.487"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M91.007,264.572h139.378c0.058,4.688,0.146,8.957,0.263,12.401c-0.134,4.974-12.377,21.678-22.227,35.096c-6.16,8.396-12.962,17.667-19.717,27.593c-20.138,29.612-39.615,64.329-47.952,79.159l-2.225,3.936c-8.571,15.145-8.682,35.801-0.263,50.234c6.388,10.953,16.622,16.967,28.808,16.967h259.704l0,0c12.191,0,22.42-6.037,28.796-16.967c8.407-14.434,8.314-35.102-0.269-50.234l-2.207-3.936c-8.338-14.83-27.838-49.547-47.97-79.159c-6.749-9.938-13.545-19.197-19.711-27.593c-9.855-13.429-22.116-30.122-22.222-35.073c0.129-3.468,0.199-7.724,0.27-12.436h72.421V222.71h-72.352c-0.069-14.742-0.21-28.101-0.28-34.915h12.856v-22.531H213.559v22.555h17.031c-0.088,6.813-0.216,20.184-0.286,34.915H91.007V82.38H49.174v140.353H21.395v41.851h27.779v265.053H21.395v41.851h459.33v-41.851H91.007V264.572z M370.353,323.115c6.049,8.232,12.717,17.306,19.326,27.067c19.711,28.947,38.92,63.174,47.129,77.77l2.254,4.006c5.289,9.342,5.465,22.934,0.385,31.633c-2.989,5.115-7.252,7.707-12.67,7.707H167.072c-5.43,0-9.675-2.592-12.664-7.707c-5.056-8.699-4.916-22.291,0.379-31.633l2.254-4.006c8.197-14.607,27.417-48.822,47.123-77.77c6.609-9.75,13.283-18.835,19.32-27.067c17.218-23.471,26.186-36.193,25.83-46.743c-0.111-3.24-0.193-7.362-0.251-11.788h95.718c-0.059,4.438-0.129,8.559-0.257,11.788C344.173,286.922,353.141,299.645,370.353,323.115z M249.221,192.496h95.407c0.07,7.351,0.176,18.351,0.234,30.238h-95.881C249.04,210.834,249.133,199.834,249.221,192.496z" />
-                <path d="M248.537,384.397c-26.046-2.336-44.601-18.672-44.601-18.672c-2.873,3.958-5.874,8.104-8.909,12.564c-11.841,17.41-23.319,37.822-28.195,46.533l-1.313,2.324c-5.039,8.897-5.097,21.041-0.158,29.531c3.754,6.434,9.768,9.96,16.943,9.96h16.272h60.324h76.071h60.686h15.916c7.17,0,13.172-3.538,16.932-9.96c4.939-8.49,4.893-20.646-0.164-29.531l-1.308-2.324c-4.904-8.711-16.348-29.123-28.188-46.533c-3.035-4.461-6.025-8.606-8.921-12.564c0,0-15.017,6.224-61.281,7.766C282.378,375.044,274.577,386.709,248.537,384.397z M214.09,427.614c-8.542,0-15.478-6.913-15.478-15.461c0-8.547,6.936-15.473,15.478-15.473c8.548,0,15.46,6.926,15.46,15.473C229.562,420.701,222.638,427.614,214.09,427.614z M231.284,454.144c-3.042,0-5.529-2.475-5.529-5.522c0-3.071,2.487-5.523,5.529-5.523c3.048,0,5.535,2.476,5.535,5.523C236.831,451.657,234.344,454.144,231.284,454.144z M279.972,419.194c-5.167,0-9.312-4.191-9.312-9.354c0-5.137,4.157-9.33,9.312-9.33c5.155,0,9.335,4.216,9.335,9.33C289.308,415.003,285.127,419.194,279.972,419.194z M317.456,450.384c-4.029,0-7.287-3.281-7.287-7.298c0-4.052,3.246-7.31,7.287-7.31s7.322,3.258,7.322,7.31C324.789,447.103,321.496,450.384,317.456,450.384z M387.168,448.609c0,3.048-2.487,5.523-5.535,5.523c-3.036,0-5.523-2.476-5.523-5.523c0-3.071,2.487-5.523,5.523-5.523C384.692,443.086,387.168,445.538,387.168,448.609z M364.421,403.069c9.236,0,16.698,7.473,16.698,16.686c0,9.201-7.462,16.676-16.698,16.676c-9.189,0-16.663-7.475-16.663-16.676C347.77,410.53,355.231,403.069,364.421,403.069z" />
-                <path d="M292.361,146.599c2.487,0.28,4.939,0.409,7.368,0.409c14.783,0,28.668-4.975,39.142-13.703c8.595,5.967,18.823,9.779,29.776,10.988c32.848,3.708,61.363-17.183,64.505-45.535c1.121-10.019-1.121-20.172-6.247-29.175c6.539-6.312,10.708-14.444,11.712-23.301c2.476-22.555-15.997-43.17-41.22-45.967c-15.951-1.769-31.015,4.058-40.473,14.614c-3.702-1.098-7.474-1.857-11.327-2.283c-26.332-2.896-50.165,9.972-59.944,30.407c-24.803,4.122-43.731,22.058-46.265,44.969C236.206,116.746,259.981,143.014,292.361,146.599z M294.714,66.143l8.717-0.374l2.3-8.419c3.434-12.471,16.769-21.177,32.475-21.177c1.564,0,3.152,0.088,4.775,0.263c4.578,0.502,9.085,1.792,13.383,3.819l10.789,5.114l5.114-10.795c3.375-7.117,12.717-11.589,22.49-10.463c12.121,1.337,21.124,10.113,20.062,19.536c-0.561,5.179-4.216,9.709-9.973,12.448l-15.109,7.175l11.688,11.981c5.943,6.107,8.793,13.522,7.964,20.89c-1.693,15.344-18.754,26.519-38.103,24.405c-9.716-1.074-18.403-5.272-24.487-11.806l-9.844-10.591l-8.559,11.671c-6.901,9.424-19.676,14.597-33.409,13.02c-19.285-2.131-33.56-16.558-31.843-32.141C264.657,77.167,277.929,66.844,294.714,66.143z" />
-                <path d="M544.505,31.486c-4.787-6.86-12.098-11.835-20.598-14.036c-12.635-3.24-25.971,0.502-33.888,8.991c-16.441,0.625-29.812,10.58-33.595,25.182c-2.37,9.184-0.455,19.145,5.278,27.336c5.406,7.736,13.686,13.364,23.296,15.852c3.503,0.911,7.076,1.366,10.649,1.366c14.562,0,27.336-7.725,33.046-19.326c10.136-3.275,17.959-11.011,20.505-20.914C551.325,47.729,549.62,38.819,544.505,31.486z M518.676,54.612l-9.179,0.66l-1.717,9.05c-0.069,0.35-0.116,0.707-0.163,1.062c-1.739,5.167-9.33,8.18-16.64,6.282c-4.018-1.039-7.544-3.375-9.669-6.399c-1.004-1.448-2.581-4.367-1.728-7.666c1.109-4.28,6.071-7.281,12.073-7.281c0.864,0,1.729,0.059,2.604,0.193l8.536,1.208l3.842-7.73c1.494-3.013,6.527-4.601,11.269-3.392c2.942,0.753,5.488,2.429,6.982,4.578c0.782,1.138,1.635,2.896,1.145,4.793C525.401,52.487,522.436,54.35,518.676,54.612z" />
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a href={linkdein} target="_blank" rel="noreferrer noopener">
-              <svg
-                className="dark:fill-light-heading fill-dark-heading"
-                width="30"
-                height="30"
-                viewBox="0 0 30 30"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M15 0.599976C7.04701 0.599976 0.600006 7.04698 0.600006 15C0.600006 22.953 7.04701 29.4 15 29.4C22.953 29.4 29.4 22.953 29.4 15C29.4 7.04698 22.953 0.599976 15 0.599976ZM11.475 20.9685H8.55901V11.5845H11.475V20.9685ZM9.99901 10.4325C9.07801 10.4325 8.48251 9.77997 8.48251 8.97297C8.48251 8.14948 9.09601 7.51648 10.0365 7.51648C10.977 7.51648 11.553 8.14948 11.571 8.97297C11.571 9.77997 10.977 10.4325 9.99901 10.4325ZM22.125 20.9685H19.209V15.768C19.209 14.5575 18.786 13.7355 17.7315 13.7355C16.926 13.7355 16.4475 14.292 16.236 14.8275C16.158 15.018 16.1385 15.288 16.1385 15.5565V20.967H13.221V14.577C13.221 13.4055 13.1835 12.426 13.1445 11.583H15.678L15.8115 12.8865H15.87C16.254 12.2745 17.1945 11.3715 18.768 11.3715C20.6865 11.3715 22.125 12.657 22.125 15.42V20.9685Z" />
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a href={github} target="_blank" rel="noreferrer noopener">
-              <svg
-                className="dark:fill-light-heading fill-dark-heading"
-                width="30"
-                height="30"
-                viewBox="0 0 30 30"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M15 0C6.7125 0 0 6.7125 0 15C0 21.6375 4.29375 27.2437 10.2563 29.2313C11.0063 29.3625 11.2875 28.9125 11.2875 28.5188C11.2875 28.1625 11.2688 26.9813 11.2688 25.725C7.5 26.4188 6.525 24.8062 6.225 23.9625C6.05625 23.5312 5.325 22.2 4.6875 21.8438C4.1625 21.5625 3.4125 20.8687 4.66875 20.85C5.85 20.8313 6.69375 21.9375 6.975 22.3875C8.325 24.6562 10.4812 24.0187 11.3438 23.625C11.475 22.65 11.8688 21.9937 12.3 21.6187C8.9625 21.2437 5.475 19.95 5.475 14.2125C5.475 12.5813 6.05625 11.2313 7.0125 10.1813C6.8625 9.80625 6.3375 8.26875 7.1625 6.20625C7.1625 6.20625 8.41875 5.8125 11.2875 7.74375C12.4875 7.40625 13.7625 7.2375 15.0375 7.2375C16.3125 7.2375 17.5875 7.40625 18.7875 7.74375C21.6562 5.79375 22.9125 6.20625 22.9125 6.20625C23.7375 8.26875 23.2125 9.80625 23.0625 10.1813C24.0188 11.2313 24.6 12.5625 24.6 14.2125C24.6 19.9688 21.0938 21.2437 17.7563 21.6187C18.3 22.0875 18.7688 22.9875 18.7688 24.3937C18.7688 26.4 18.75 28.0125 18.75 28.5188C18.75 28.9125 19.0312 29.3813 19.7812 29.2313C22.759 28.2259 25.3465 26.3121 27.1796 23.7592C29.0127 21.2063 29.9991 18.1429 30 15C30 6.7125 23.2875 0 15 0Z"
-                />
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
     </header>
   );
 }

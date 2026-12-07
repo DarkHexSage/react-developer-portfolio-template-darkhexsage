@@ -4,45 +4,30 @@ import { personalDetails, workDetails } from "../Details";
 
 function About() {
   return (
-    <main className="container mx-auto max-width pt-10 pb-20 ">
-      <section>
-        <h1 className="text-2xl text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold">
-          About Me
-        </h1>
-        <p className="text-content py-8 lg:max-w-3xl">{personalDetails.about}</p>
+    <main className="max-width pt-16">
+      <section className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+        <h1 className="page-title">About me</h1>
+        <p className="lede md:pt-3">{personalDetails.about}</p>
       </section>
-      <section>
-        <h1 className="text-2xl text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold">
-          Work Experience
-        </h1>
-        {React.Children.toArray(
-          workDetails.map(({ Position, Company, Location, Type, Duration }) => (
+
+      <section className="mt-20" aria-labelledby="exp-heading">
+        <h2 id="exp-heading" className="heading text-3xl md:text-4xl">
+          Experience
+        </h2>
+        <ol className="relative mt-8 space-y-4 before:absolute before:bottom-6 before:left-[7px] before:top-6 before:w-px before:bg-gradient-to-b before:from-tide/70 before:via-iris/50 before:to-rose/40">
+          {workDetails.map(({ id, Position, Company, Location, Type, Duration }, i) => (
             <Work
+              key={id || `${Company}-${Position}`}
               position={Position}
               company={Company}
               location={Location}
               type={Type}
               duration={Duration}
+              current={i === 0}
             />
-          ))
-        )}
+          ))}
+        </ol>
       </section>
-     {/*  <section>
-        <h1 className="text-2xl pt-10 text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold">
-          Education
-        </h1>
-        {React.Children.toArray(
-          eduDetails.map(({ Position, Company, Location, Type, Duration }) => (
-            <Work
-              position={Position}
-              company={Company}
-              location={Location}
-              type={Type}
-              duration={Duration}
-            />
-          ))
-        )}
-      </section> */}
     </main>
   );
 }

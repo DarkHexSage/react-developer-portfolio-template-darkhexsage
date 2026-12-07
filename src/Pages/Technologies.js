@@ -1,99 +1,51 @@
 import React from "react";
-import { techStackDetails } from "../Details";
+import { certifications, techStack } from "../Details";
+import { imageSrc } from "../lib/projects";
 
 function Technologies() {
-  const {
-    html,
-    css,
-    js,
-    react,
-    python,
-    azure,
-    prometheus,
-    vscode,
-    git,
-    github,
-    npm,
-    postman,
-    kali,
-    cka,
-    ckad,
-    cks,
-    eccpt,
-    ewptx,
-    rhce,
-    ta003,
-    ex280,
-    lfcs,
-    k8s,
-    linux,
-    jenkins,
-    docker,
-    ansible,
-    terraform,
-    aws,
-    grafana,
-  } = techStackDetails;
-
   return (
-    <main className="container mx-auto max-width pt-10 pb-20 ">
+    <main className="max-width pt-16">
       <section>
-        <h1 className="text-2xl text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold">
+        <h1 className="page-title">Skills & certifications</h1>
+        <p className="lede mt-5">
+          Certifications earned across Kubernetes, Red Hat, cloud and offensive security, and the tools I use day to day.
+        </p>
+      </section>
+
+      <section className="mt-14" aria-labelledby="cert-heading">
+        <h2 id="cert-heading" className="heading text-3xl">
           Certifications
-        </h1>
-        <p className="text-content py-2 lg:max-w-3xl">
-          Some of the certifications I have achieved over time to enhance my skills
-          and knowledge in various domains.
-        </p>
+        </h2>
+        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {certifications.map((c) => (
+            <li key={c.id || c.name} className="glass flex flex-col items-center rounded-3xl px-4 pb-5 pt-6 text-center">
+              <img src={imageSrc(c.img)} alt="" className="h-24 w-24 object-contain md:h-28 md:w-28" />
+              <p className="mt-4 font-semibold">{c.name}</p>
+              <p className="mt-1 text-xs leading-snug text-mist">{c.full}</p>
+            </li>
+          ))}
+        </ul>
       </section>
-      <section className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 items-center justify-items-center gap-6 pt-6">
-        <img src={eccpt} title="eccpt" alt="eccpt" className="h-40 w-40 object-contain" />
-        <img src={ewptx} title="ewptx" alt="ewptx" className="h-40 w-40 object-contain" />
-        <img src={cka} title="cka" alt="cka" className="h-40 w-40 object-contain" />
-        <img src={ckad} title="ckad" alt="ckad" className="h-40 w-40 object-contain" />
-        <img src={cks} title="cks" alt="cks" className="h-40 w-40 object-contain" />
-        <img src={rhce} title="rhce" alt="rhce" className="h-40 w-40 object-contain" />
-        <img src={ex280} title="ex280" alt="ex280" className="h-40 w-40 object-contain" />
-        <img src={ta003} title="ta003" alt="ta003" className="h-40 w-40 object-contain" />
-        <img src={lfcs} title="lfcs" alt="lfcs" className="h-40 w-40 object-contain" />
-      </section>
-      <section>
-        <h1 className="text-2xl text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold">
-          Tech Stack
-        </h1>
-        <p className="text-content py-2 lg:max-w-3xl">
-          Technologies I've been working with recently
-        </p>
-      </section>
-      <section className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 items-center justify-items-center gap-6 pt-6">
-        <img src={html} title="html" alt="" className="h-32 w-32 object-contain" />
-        <img src={css} title="CSS" alt="" className="h-32 w-32 object-contain" />
-        <img src={js} title="JavaScript" alt="" className="h-32 w-32 object-contain" />
-        <img src={react} title="React" alt="" className="h-32 w-32 object-contain" />
-        <img src={python} title="Python" alt="" className="h-32 w-32 object-contain" />
-        <img src={docker} title="Docker" alt="" className="h-32 w-32 object-contain" />    
-        <img src={azure} title="Azure" alt="" className="h-32 w-32 object-contain" />
-        <img src={prometheus} title="Prometheus" alt="" className="h-32 w-32 object-contain" />
-        <img src={k8s} title="Kubernetes" alt="" className="h-32 w-32 object-contain" />
-        <img src={linux} title="Linux" alt="" className="h-32 w-32 object-contain" />
-        <img src={jenkins} title="Jenkins" alt="" className="h-32 w-32 object-contain" />
-        <img src={ansible} title="Ansible" alt="" className="h-32 w-32 object-contain" />
-        <img src={terraform} title="Terraform" alt="" className="h-32 w-32 object-contain" />
-        <img src={aws} title="AWS" alt="" className="h-32 w-32 object-contain" />
-        <img src={grafana} title="Grafana" alt="" className="h-32 w-32 object-contain" />
-      </section>
-      <section>
-        <h1 className="text-2xl pt-10 text-dark-heading dark:text-light-heading md:text-4xl xl:text-5xl xl:leading-tight font-bold">
-          Tools
-        </h1>
-      </section>
-      <section className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 items-center justify-items-center gap-6 pt-6">
-        <img src={vscode} title="Visual Studio Code" alt="" className="h-32 w-32 object-contain" />
-        <img src={git} title="Git" alt="Git" className="h-32 w-32 object-contain" />
-        <img src={github} title="Github" alt="Github" className="h-32 w-32 object-contain" />
-        <img src={kali} title="Kali Linux" alt="kali" className="h-32 w-32 object-contain" />
-        <img src={npm} title="NPM" alt="NPM" className="h-32 w-32 object-contain" />
-        <img src={postman} title="Postman" alt="Postman" className="h-32 w-32 object-contain" />
+
+      <section className="mt-20 space-y-10" aria-labelledby="stack-heading">
+        <h2 id="stack-heading" className="heading text-3xl">
+          Tech stack
+        </h2>
+        {techStack.map((g) => (
+          <div key={g.group} className="grid gap-4 md:grid-cols-[220px_1fr]">
+            <h3 className="pt-3 text-mist">{g.group}</h3>
+            <ul className="flex flex-wrap gap-3">
+              {g.items.map((t) => (
+                <li key={t.name} className="glass-soft flex items-center gap-3 rounded-2xl py-2 pl-2 pr-4">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/90">
+                    <img src={t.img} alt="" className="h-7 w-7 object-contain" />
+                  </span>
+                  <span className="text-sm font-medium">{t.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     </main>
   );

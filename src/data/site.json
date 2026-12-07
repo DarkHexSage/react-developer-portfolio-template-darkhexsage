@@ -1,0 +1,132 @@
+{
+  "personal": {
+    "name": "Adriano Aguilar",
+    "role": "Purple Team Security Engineer",
+    "location": "Costa Rica",
+    "tagline": "Love to code secure, scalable applications & infrastructure.",
+    "img": "/images/profile.png",
+    "about": "Purple Team Security Engineer with 14+ certifications. Specialized in Kubernetes security, DevOps, and full-stack development. Expert in containerization (Docker, Kubernetes), CI/CD pipeline security, penetration testing, and infrastructure hardening. Proficient in Python, React, Bash, and tools like Jenkins, ArgoCD, and Prometheus. Committed to building secure, production-grade systems."
+  },
+  "contact": {
+    "email": "adrilar2298@gmail.com"
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/adriano-aguilar-245008101/",
+    "github": "https://github.com/DarkHexSage",
+    "website": "https://darkhexsage.8bit.ca/"
+  },
+  "work": [
+    {
+      "id": "acquia-0",
+      "Position": "Security Engineer",
+      "Company": "Acquia",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "Jan 2025 - Current"
+    },
+    {
+      "id": "td-synnex-1",
+      "Position": "Senior Systems Engineer",
+      "Company": "TD SYNNEX",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "Nov 2023 - Dec 2024"
+    },
+    {
+      "id": "kyndryl-2",
+      "Position": "Linux System Administrator",
+      "Company": "Kyndryl",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "May 2022 - Oct 2023"
+    },
+    {
+      "id": "dataglove-it-solutions-3",
+      "Position": "Windows Tier 3 Engineer",
+      "Company": "DataGlove IT Solutions",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "Feb 2021 - May 2022"
+    },
+    {
+      "id": "tek-experts-4",
+      "Position": "Azure Support Engineer",
+      "Company": "Tek-Experts",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "Jan 2020 - Mar 2021"
+    },
+    {
+      "id": "wns-5",
+      "Position": "Technical Support Engineer",
+      "Company": "WNS",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "March 2019 - Dec 2019"
+    },
+    {
+      "id": "ezugi-6",
+      "Position": "IT Technician",
+      "Company": "Ezugi",
+      "Location": "Costa Rica",
+      "Type": "Full Time",
+      "Duration": "Jan 2018 - Feb 2019"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cks",
+      "name": "CKS",
+      "full": "Certified Kubernetes Security Specialist",
+      "img": "/certs/cks.png"
+    },
+    {
+      "id": "cka",
+      "name": "CKA",
+      "full": "Certified Kubernetes Administrator",
+      "img": "/certs/cka.png"
+    },
+    {
+      "id": "ckad",
+      "name": "CKAD",
+      "full": "Certified Kubernetes Application Developer",
+      "img": "/certs/ckad.png"
+    },
+    {
+      "id": "rhce",
+      "name": "RHCE",
+      "full": "Red Hat Certified Engineer",
+      "img": "/certs/rhce.png"
+    },
+    {
+      "id": "ex280",
+      "name": "EX280",
+      "full": "Red Hat OpenShift Administration",
+      "img": "/certs/ex280.png"
+    },
+    {
+      "id": "eccpt",
+      "name": "eCPPT",
+      "full": "eLearnSecurity Certified Professional Penetration Tester",
+      "img": "/certs/eccpt.png"
+    },
+    {
+      "id": "ewptx",
+      "name": "eWPTX",
+      "full": "eLearnSecurity Web Application Penetration Tester eXtreme",
+      "img": "/certs/ewptx.png"
+    },
+    {
+      "id": "ta003",
+      "name": "Terraform",
+      "full": "HashiCorp Terraform Associate (003)",
+      "img": "/certs/ta003.png"
+    },
+    {
+      "id": "lfcs",
+      "name": "LFCS",
+      "full": "Linux Foundation Certified System Administrator",
+      "img": "/certs/lfcs.png"
+    }
+  ]
+}
