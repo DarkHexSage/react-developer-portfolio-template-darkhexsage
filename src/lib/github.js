@@ -6,6 +6,9 @@ const API = "https://api.github.com";
 
 async function gh(token, path, options = {}) {
   const res = await fetch(`${API}${path}`, {
+    // GitHub's API responses are cacheable for 60s; a cached read right after a
+    // publish would look like someone else changed the files.
+    cache: "no-store",
     ...options,
     headers: {
       Accept: "application/vnd.github+json",
@@ -36,8 +39,16 @@ function decodeBase64Utf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-export async function fetchRemoteJson({ token, owner, repo, branch }, path) {
-  const data = await gh(token, `/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`);
+// Latest commit on the branch. Reading files at this exact commit (instead of
+// "the branch") avoids GitHub briefly serving the previous version after a push.
+export async function headSha({ token, owner, repo, branch }) {
+  const ref = await gh(token, `/repos/${owner}/${repo}/git/ref/heads/${encodeURIComponent(branch)}`);
+  return ref.object.sha;
+}
+
+export async function fetchRemoteJson({ token, owner, repo, branch }, path, sha) {
+  const at = sha || branch;
+  const data = await gh(token, `/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(at)}`);
   return JSON.parse(decodeBase64Utf8(data.content));
 }
 

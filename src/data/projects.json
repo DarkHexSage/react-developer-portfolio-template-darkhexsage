@@ -1,35 +1,10 @@
 [
   {
-    "id": "centinela-3xxu1",
-    "title": "Centinela",
-    "image": "/projects/project-kkx9p.webp",
-    "description": "Security guardrails for AI coding agents. Blocks hallucinated packages, secret leaks and destructive commands before they run. Works with Claude Code, Cursor, any MCP client and CI.",
-    "techstack": [
-      "Node.js",
-      "JavaScript",
-      "MCP",
-      "Claude Code Hooks",
-      "Cursor Hooks",
-      "npm Registry API",
-      "PyPI API",
-      "GitHub Actions",
-      "JSONL"
-    ],
-    "previewLink": "",
-    "githubLink": "https://github.com/DarkHexSage/centinela/tree/main"
-  },
-  {
     "id": "api-tester-platform",
     "title": "API Tester Platform",
     "image": "/projects/project2.jpg",
     "description": "Comprehensive API testing tool for automated endpoint validation, security scanning, and performance analysis. Streamlined testing workflow for REST APIs and webhooks.",
-    "techstack": [
-      "Shell",
-      "Bash",
-      "Python",
-      "API Testing",
-      "Automation"
-    ],
+    "techstack": ["Shell", "Bash", "Python", "API Testing", "Automation"],
     "previewLink": "https://apitester.ittqc.com/",
     "githubLink": "https://github.com/DarkHexSage/api_tester_platform"
   },
@@ -38,12 +13,7 @@
     "title": "Website Security Scanner",
     "image": "/projects/project4.png",
     "description": "Web application vulnerability scanner performing OWASP Top 10 assessments. SQL injection, XSS testing, CSRF validation, and security header analysis.",
-    "techstack": [
-      "JavaScript",
-      "Python",
-      "Security Scanning",
-      "OWASP"
-    ],
+    "techstack": ["JavaScript", "Python", "Security Scanning", "OWASP"],
     "previewLink": "https://websecscanner.ittqc.com/",
     "githubLink": "https://github.com/DarkHexSage/website_security_scanner"
   },
@@ -52,12 +22,7 @@
     "title": "Container Security Scanner",
     "image": "/projects/project5.png",
     "description": "Automated Docker container vulnerability scanner. Image analysis, Trivy integration, and security best practices validation for containerized applications.",
-    "techstack": [
-      "Docker",
-      "Container Security",
-      "Trivy",
-      "Python"
-    ],
+    "techstack": ["Docker", "Container Security", "Trivy", "Python"],
     "previewLink": "https://containersecscanner.ittqc.com/",
     "githubLink": "https://github.com/DarkHexSage/container-scanner"
   },
@@ -66,12 +31,7 @@
     "title": "Password Security Checker",
     "image": "/projects/project6.jpg",
     "description": "NIST 800-63B password strength validator. Real-time entropy analysis, pattern checking, and security recommendations for compliance-focused applications.",
-    "techstack": [
-      "React",
-      "Python FastAPI",
-      "REST API",
-      "Security"
-    ],
+    "techstack": ["React", "Python FastAPI", "REST API", "Security"],
     "previewLink": "https://passwdsecchecker.ittqc.com/",
     "githubLink": "https://github.com/DarkHexSage/password-checker"
   },
@@ -80,12 +40,7 @@
     "title": "Cryptocurrency Monitor",
     "image": "/projects/project3.png",
     "description": "Live crypto price dashboard with real-time BTC, ETH, SOL tracking. Portfolio analysis and market alerts with responsive HTML frontend.",
-    "techstack": [
-      "HTML",
-      "JavaScript",
-      "Real-time Data",
-      "REST APIs"
-    ],
+    "techstack": ["HTML", "JavaScript", "Real-time Data", "REST APIs"],
     "previewLink": "https://cryptomonitor.ittqc.com/",
     "githubLink": "https://github.com/DarkHexSage/crypto-dashboard-react"
   },
@@ -94,14 +49,7 @@
     "title": "Trading Card Database",
     "image": "/projects/project1.png",
     "description": "Full-stack React + FastAPI application with 80MB SQLite database. Real-time search, autocomplete, game filtering, responsive design deployed via Docker and Caddy reverse proxy.",
-    "techstack": [
-      "Python",
-      "React",
-      "SQLite",
-      "Docker",
-      "Kubernetes",
-      "Caddy"
-    ],
+    "techstack": ["Python", "React", "SQLite", "Docker", "Kubernetes", "Caddy"],
     "previewLink": "https://apitcg.ittqc.com/tcg/",
     "githubLink": "https://github.com/DarkHexSage/API-TCG"
   }

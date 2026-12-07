@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { projectDetails, studioConfig } from "../../Details";
 import site from "../../data/site.json";
 import { prepareImage } from "../../lib/image";
-import { checkAccess, fetchRemoteJson, publishChanges } from "../../lib/github";
+import { checkAccess, fetchRemoteJson, headSha, publishChanges } from "../../lib/github";
+import { mergeData } from "./merge";
 import { slugify } from "../../lib/projects";
 import { store, shortId, same, keyOf, download } from "./shared";
 import ProjectsTab from "./ProjectsTab";
@@ -108,10 +109,14 @@ function Studio() {
     branch: settings.branch.trim(),
   };
 
-  const fetchRemote = async () => ({
-    projects: await fetchRemoteJson(repoArgs, studioConfig.projectsPath),
-    site: await fetchRemoteJson(repoArgs, studioConfig.sitePath),
-  });
+  const fetchRemote = async () => {
+    const sha = await headSha(repoArgs);
+    const [projects, siteJson] = await Promise.all([
+      fetchRemoteJson(repoArgs, studioConfig.projectsPath, sha),
+      fetchRemoteJson(repoArgs, studioConfig.sitePath, sha),
+    ]);
+    return { projects, site: siteJson };
+  };
 
   const loadFromGitHub = async () => {
     if (dirty && !window.confirm("Loading from GitHub replaces your unpublished changes. Continue?")) return;
@@ -157,34 +162,48 @@ function Studio() {
     try {
       await checkAccess(repoArgs);
       const remote = await fetchRemote();
+      // GitHub has newer content than what these edits started from (another
+      // publish, a commit from your computer, or a site build that wasn't live yet).
+      // Re-apply the edits on top of it instead of overwriting it.
+      let base = baseline;
+      let next = data;
+      let merged = false;
       if (!same(remote, baseline)) {
-        throw new Error(
-          "Content on GitHub changed since you started editing. Download files to keep your work, then Load from GitHub and redo the change."
-        );
+        next = mergeData(baseline, data, remote);
+        base = remote;
+        merged = true;
+        setBaseline(remote);
+        setData(next);
+        if (same(next, remote)) {
+          setNotice({ kind: "ok", text: "Your changes are already on GitHub. Nothing new to publish." });
+          return;
+        }
       }
-      const used = imagesIn(data);
+      const sections = changedSections(next, base);
+      const used = imagesIn(next);
       const addFiles = Object.entries(pending)
         .filter(([path]) => used.has(path))
         .map(([path, img]) => ({ path: toRepoPath(path), base64: img.base64 }));
-      const deletePaths = Array.from(imagesIn(baseline))
+      const deletePaths = Array.from(imagesIn(base))
         .filter((img) => MANAGED_DIRS.some((d) => img.startsWith(d)) && !used.has(img))
         .map(toRepoPath);
 
       const jsonFiles = [];
-      if (!same(data.projects, baseline.projects)) jsonFiles.push({ path: studioConfig.projectsPath, data: data.projects });
-      if (!same(data.site, baseline.site)) jsonFiles.push({ path: studioConfig.sitePath, data: data.site });
+      if (!same(next.projects, base.projects)) jsonFiles.push({ path: studioConfig.projectsPath, data: next.projects });
+      if (!same(next.site, base.site)) jsonFiles.push({ path: studioConfig.sitePath, data: next.site });
 
-      const beforeIds = new Set(baseline.projects.map(keyOf));
-      const added = data.projects.filter((p) => !beforeIds.has(keyOf(p)));
-      const onlyAddedOne = sections.length === 1 && sections[0] === "projects" && added.length === 1 && data.projects.length === baseline.projects.length + 1;
+      const beforeIds = new Set(base.projects.map(keyOf));
+      const added = next.projects.filter((p) => !beforeIds.has(keyOf(p)));
+      const onlyAddedOne = sections.length === 1 && sections[0] === "projects" && added.length === 1 && next.projects.length === base.projects.length + 1;
       const message = onlyAddedOne ? `Add project: ${added[0].title}` : `Update portfolio ${sections.join(", ")}`;
 
       const commit = await publishChanges({ ...repoArgs, jsonFiles, addFiles, deletePaths, message });
-      setBaseline(data);
+      setBaseline(next);
+      setData(next);
       setPending({});
       setNotice({
         kind: "ok",
-        text: "Published. Your host will rebuild the site, which usually takes a minute or two.",
+        text: `${merged ? "Published, combined with newer changes that were already on GitHub. " : "Published. "}Your host will rebuild the site, which usually takes a minute or two.`,
         link: commit.html_url,
       });
     } catch (e) {
